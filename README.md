@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## eBay Book Hunter
+
+This is a Next.js and TypeScript app for searching eBay book listings from manual input.
+
+The current MVP supports:
+
+- manual entry for book title, author, or both
+- search through a server-side eBay integration point
+- result ordering with UK listings first and prices sorted from lowest to highest
+- a demo fallback when eBay API credentials are not configured yet
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies if needed:
+
+```bash
+npm install
+```
+
+2. Create a local environment file:
+
+```bash
+copy .env.example .env.local
+```
+
+3. Add your eBay API credentials to `.env.local`:
+
+```dotenv
+EBAY_CLIENT_ID=your-client-id
+EBAY_CLIENT_SECRET=your-client-secret
+EBAY_MARKETPLACE_ID=EBAY_GB
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If the eBay credentials are missing or invalid, the UI will show demo results so the manual flow can still be reviewed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Notes
 
-## Learn More
+- The server route is implemented at `src/app/api/search/route.ts`.
+- The eBay lookup and UK-first sorting logic live in `src/lib/book-search.ts`.
+- The manual search interface lives in `src/components/book-hunter.tsx`.
 
-To learn more about Next.js, take a look at the following resources:
+## Next Steps
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- add Excel upload and parsing
+- add ISBN-based matching before title and author fallback
+- store searches and shortlist interesting listings
